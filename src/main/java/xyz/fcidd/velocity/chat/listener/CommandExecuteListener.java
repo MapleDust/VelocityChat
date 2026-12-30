@@ -57,7 +57,7 @@ public class CommandExecuteListener {
 				.map(ServerInfo::getName).orElse(null);
 			if (currentServer != null) {
 				sourcePlayer.sendMessage(Translates.COMMAND_SERVER_CURRENT
-					.args(ComponentUtils.getServerComponent(currentServer, 0, serverName)));
+					.arguments(ComponentUtils.getServerComponent(currentServer, 0, serverName)));
 			}
 			Collection<RegisteredServer> allServers = proxyServer.getAllServers();
 			if (allServers.size() > 50) {
@@ -68,7 +68,7 @@ public class CommandExecuteListener {
 				.map(server -> ComponentUtils.getServerComponent(server, 0, serverName))
 				.toList();
 			sourcePlayer.sendMessage(Translates.COMMAND_SERVER_AVAILABLE
-				.args(Component.join(COMMA_AND_SPACE, servers)));
+				.arguments(Component.join(COMMA_AND_SPACE, servers)));
 			return;
 		}
 
@@ -134,7 +134,7 @@ public class CommandExecuteListener {
 		target.sendMessage((online == 1
 			? Translates.GLIST_PLAYER_COUNT_SINGULAR
 			: Translates.GLIST_PLAYER_COUNT_PLURAL)
-			.args(Component.text(online, NamedTextColor.GREEN)));
+			.arguments(Component.text(online, NamedTextColor.GREEN)));
 	}
 
 	private void sendServerPlayers(final Player target,
@@ -144,8 +144,8 @@ public class CommandExecuteListener {
 			.map(ComponentUtils::getPlayerComponent)
 			.toList();
 		Component players = Component.join(COMMA_AND_SPACE, components);
-		if (!players.children().isEmpty() || force) {
-			target.sendMessage(Translates.GLIST_ENTRY.args(
+		if (!playersConnected.isEmpty() || force) {
+			target.sendMessage(Translates.GLIST_ENTRY.arguments(
 				ComponentUtils.getServerComponent(server),
 				Component.text(playersConnected.size(), NamedTextColor.GREEN),
 				players));

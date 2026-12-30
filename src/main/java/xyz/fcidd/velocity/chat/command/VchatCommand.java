@@ -137,11 +137,11 @@ public class VchatCommand {
 			.append(Component.newline())
 			.append(Translates.DASH_AND_SPACE)
 			.append(Translates.HELP_BROADCAST
-				.args(Component.text(CONFIG.getCommandBroadcastAlias())))
+				.arguments(Component.text(CONFIG.getCommandBroadcastAlias())))
 			.append(Component.newline())
 			.append(Translates.DASH_AND_SPACE)
 			.append(Translates.HELP_LOCAL
-				.args(Component.text(CONFIG.getCommandLocalAlias()))));
+				.arguments(Component.text(CONFIG.getCommandLocalAlias()))));
 		return 1;
 	}
 }

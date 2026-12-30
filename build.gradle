@@ -1,8 +1,8 @@
 plugins {
     id 'java'
     id 'eclipse'
-    id "org.jetbrains.gradle.plugin.idea-ext" version "1.0.1"
-    id("xyz.jpenilla.run-velocity") version "2.3.1"
+    id "org.jetbrains.gradle.plugin.idea-ext" version "1.4.1"
+    id("xyz.jpenilla.run-velocity") version "3.2.0"
 }
 
 group = properties.get('plugin_group')
@@ -25,20 +25,20 @@ tasks {
         // Configure the Velocity version for our task.
         // This is the only required configuration besides applying the plugin.
         // Your plugin's jar (or shadowJar if present) will be used automatically.
-        velocityVersion("3.4.0-SNAPSHOT")
+        velocityVersion("4.4.1")
     }
 }
 
 dependencies {
-    compileOnly 'com.velocitypowered:velocity-api:3.3.0-SNAPSHOT'
-    annotationProcessor 'com.velocitypowered:velocity-api:3.3.0-SNAPSHOT'
-    compileOnly 'com.electronwill.night-config:toml:3.6.6'
-    annotationProcessor 'org.projectlombok:lombok:1.18.24'
-    compileOnly 'org.projectlombok:lombok:1.18.24'
+    compileOnly 'com.velocitypowered:velocity-api:4.4.1'
+    annotationProcessor 'com.velocitypowered:velocity-api:4.4.1'
+    compileOnly 'com.electronwill.night-config:toml:3.9.0'
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
+    compileOnly 'org.projectlombok:lombok:1.18.48'
     implementation 'net.william278:papiproxybridge:1.6'
 }
 
-def targetJavaVersion = 17
+def targetJavaVersion = 25
 java {
     def javaVersion = JavaVersion.toVersion(targetJavaVersion)
     sourceCompatibility = javaVersion

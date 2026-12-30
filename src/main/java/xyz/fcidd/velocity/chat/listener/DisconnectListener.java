@@ -24,7 +24,7 @@ public class DisconnectListener {
 		Component playerNameComponent = ComponentUtils.getPlayerComponent(player);
 		Component serverNameComponent = ComponentUtils.getServerComponent(player.getCurrentServer().map(ServerConnection::getServer).orElse(null), -1);
 		// 将玩家退出群组的消息发送给所有人
-		Utils.sendToAllPlayers(Translates.DISCONNECT.args(playerNameComponent, serverNameComponent));
+		Utils.sendToAllPlayers(Translates.DISCONNECT.arguments(playerNameComponent, serverNameComponent));
 		ComponentUtils.removeFromCache(player); // 移除玩家消息组件缓存
 		if (CONFIG.isShowGlobalTabList()) {
 			TabListUtils.remove(player); // 从 tab list 移除

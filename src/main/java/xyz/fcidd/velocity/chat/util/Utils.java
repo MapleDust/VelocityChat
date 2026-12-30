@@ -64,7 +64,7 @@ public class Utils {
 				chatMessage // 聊天内容
 			));
 		} else {
-			globalConsumer.accept(Translates.DEFAULT_CHAT.args(
+			globalConsumer.accept(Translates.DEFAULT_CHAT.arguments(
 				Translates.PROXY_NAME, // 群组名称
 				ComponentUtils.getServerComponent(currentServer), // 服务器名称
 				playerNameComponent, // 玩家名
@@ -94,7 +94,7 @@ public class Utils {
 				chatMessage // 聊天内容
 			));
 		} else {
-			globalConsumer.accept(Translates.DEFAULT_CHAT.args(
+			globalConsumer.accept(Translates.DEFAULT_CHAT.arguments(
 				Translates.PROXY_NAME, // 群组名称
 				ComponentUtils.getServerComponent(currentServer), // 服务器名称
 				playerNameComponent, // 玩家名
@@ -111,7 +111,7 @@ public class Utils {
 				chatMessage // 聊天内容
 			));
 		} else {
-			localConsumer.accept(Translates.DEFAULT_LOCAL_CHAT.args(
+			localConsumer.accept(Translates.DEFAULT_LOCAL_CHAT.arguments(
 				Translates.PROXY_NAME, // 群组名称
 				ComponentUtils.getServerComponent(currentServer), // 服务器名称
 				playerNameComponent, // 玩家名
