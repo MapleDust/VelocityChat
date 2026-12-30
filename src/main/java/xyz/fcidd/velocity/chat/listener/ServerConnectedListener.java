@@ -29,14 +29,14 @@ public class ServerConnectedListener {
 		event.getPreviousServer().ifPresentOrElse(
 			server -> {
 				// 发送服务器切换消息
-				Utils.sendToAllPlayers(Translates.SERVER_SWITCH.args(
+				Utils.sendToAllPlayers(Translates.SERVER_SWITCH.arguments(
 					playerNameComponent,
 					ComponentUtils.getServerComponent(server),
 					targetServerComponent)
 				);
 			}, () -> {
 				// 发送服务器连接消息
-				Utils.sendToAllPlayers(Translates.CONNECTED.args(
+				Utils.sendToAllPlayers(Translates.CONNECTED.arguments(
 					playerNameComponent,
 					targetServerComponent
 				));

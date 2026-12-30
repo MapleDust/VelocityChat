@@ -6,7 +6,7 @@ import fun.qu_an.lib.util.io.ResourceUtils;
 import lombok.SneakyThrows;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.translation.GlobalTranslator;
-import net.kyori.adventure.translation.TranslationRegistry;
+import net.kyori.adventure.translation.TranslationStore;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
@@ -30,7 +30,7 @@ final class LanguageManagerImpl implements LanguageManager {
 	private final @NotNull Path langsFolder;
 	private final @NotNull String langsPathInJar;
 	private final boolean forceUpdate;
-	private volatile TranslationRegistry registry;
+	private volatile TranslationStore.StringBased<MessageFormat> registry;
 	private final Set<String> keys = new HashSet<>();
 
 	LanguageManagerImpl(@NotNull Object plugin, Key registryKey, @NotNull Path langsFolder, @NotNull String langsPathInJar, boolean forceUpdate) {
@@ -43,7 +43,7 @@ final class LanguageManagerImpl implements LanguageManager {
 
 	@Override
 	public void load() {
-		TranslationRegistry registry = TranslationRegistry.create(registryKey);
+		TranslationStore.StringBased<MessageFormat> registry = TranslationStore.messageFormat(registryKey);
 		// 已存在的语言文件
 		Set<String> existLangFiles = new HashSet<>();
 		FileUtils.forEachChild(langsFolder, file -> existLangFiles.add(file.getName()));
@@ -63,24 +63,12 @@ final class LanguageManagerImpl implements LanguageManager {
 
 	@Override
 	public void addToSource() {
-		GlobalTranslator globalTranslator;
-		try {
-			globalTranslator = GlobalTranslator.get();
-		} catch (NoSuchMethodError e) {
-			globalTranslator = GlobalTranslator.translator();
-		}
-		globalTranslator.addSource(this);
+		GlobalTranslator.translator().addSource(this);
 	}
 
 	@Override
 	public void removeFromSource() {
-		GlobalTranslator globalTranslator;
-		try {
-			globalTranslator = GlobalTranslator.get();
-		} catch (NoSuchMethodError e) {
-			globalTranslator = GlobalTranslator.translator();
-		}
-		globalTranslator.removeSource(this);
+		GlobalTranslator.translator().removeSource(this);
 	}
 
 	@Override

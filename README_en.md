@@ -5,6 +5,11 @@
 
 A Cross-server chat plugin for Velocity proxy
 
+## Requirements
+
+- Velocity 4.4.1
+- Java 25 or later (JDK 25 to build)
+
 ## Features
 
 - Cross-server chat

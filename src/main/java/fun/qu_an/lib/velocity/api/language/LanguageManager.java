@@ -1,15 +1,17 @@
 package fun.qu_an.lib.velocity.api.language;
 
 import net.kyori.adventure.key.Key;
-import net.kyori.adventure.translation.TranslationRegistry;
+import net.kyori.adventure.translation.Translator;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.file.Path;
+import java.text.MessageFormat;
+import java.util.Locale;
 import java.util.Set;
 
 @SuppressWarnings("unused")
-public interface LanguageManager extends TranslationRegistry {
+public interface LanguageManager extends Translator {
 	@Deprecated
 	default void loadOrReload() {
 		loadAndRegister();
@@ -67,4 +69,18 @@ public interface LanguageManager extends TranslationRegistry {
 	}
 
 	Set<String> keys();
+
+	/**
+	 * 是否包含指定的翻译键（任意语言）
+	 */
+	boolean contains(@NotNull String key);
+
+	/**
+	 * 设置默认语言，找不到对应语言的翻译时使用
+	 */
+	void defaultLocale(@NotNull Locale locale);
+
+	void register(@NotNull String key, @NotNull Locale locale, @NotNull MessageFormat format);
+
+	void unregister(@NotNull String key);
 }

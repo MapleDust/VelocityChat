@@ -46,11 +46,11 @@ public final class ProxyUtil {
 		if (onlinePlayers == 1) {
 			return Component
 				.translatable("velocity.command.server-tooltip-player-online")
-				.args(Component.text(onlinePlayers));
+				.arguments(Component.text(onlinePlayers));
 		} else {
 			return Component
 				.translatable("velocity.command.server-tooltip-players-online")
-				.args(Component.text(onlinePlayers));
+				.arguments(Component.text(onlinePlayers));
 		}
 	}
 

@@ -63,7 +63,7 @@ public class TellCommand {
 				.orElse(Translates.SERVER_NOT_FOUND_NAME);
 			String msg = context.getArgument("msg", String.class);
 			TextComponent tellMessage = Component.text(msg);
-			targetPlayer.sendMessage(Translates.TELL_MESSAGE.args(
+			targetPlayer.sendMessage(Translates.TELL_MESSAGE.arguments(
 				source instanceof Player player ? ComponentUtils.getPlayerComponent(player)
 					: Component.text("§4[Proxy]§r"),
 				tellMessage,
@@ -71,7 +71,7 @@ public class TellCommand {
 				targetServerComponent
 			));
 			// 发送反馈
-			source.sendMessage(Translates.TELL_RESPONSE.args(
+			source.sendMessage(Translates.TELL_RESPONSE.arguments(
 				ComponentUtils.getPlayerComponent(targetPlayer),
 				tellMessage,
 				sourceServerComponent,
